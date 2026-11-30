@@ -18,6 +18,9 @@ def ingest_pdf(pdf_path: str, title: str | None = None) -> dict:
 
         pages = extract_pdf_pages(str(path))
         chunks = chunk_pages(pages, document_name=title)
+        if not chunks:
+            return {"status": "empty", "reason": "no extractable text (scanned PDF?)", "filename": path.name}
+
         for chunk in chunks:
             chunk["text"] = chunk["text"].replace("\x00", "")  # PostgreSQL rejects NUL characters
 

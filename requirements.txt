@@ -1,0 +1,14 @@
+pymupdf
+python-dotenv
+tiktoken
+numpy
+sentence-transformers
+openai
+sqlalchemy
+psycopg[binary]
+pgvector
+fastapi
+uvicorn[standard]
+streamlit
+python-multipart
+requests
