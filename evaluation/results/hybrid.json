@@ -1,0 +1,93 @@
+{
+  "label": "hybrid",
+  "mode": "hybrid",
+  "date": "2026-12-01T10:23:16",
+  "summary": {
+    "recall@3": 0.75,
+    "recall@5": 0.8,
+    "recall@10": 0.9,
+    "mrr": 0.571
+  },
+  "details": [
+    {
+      "question": "What is the role of an OLT?",
+      "rank": null
+    },
+    {
+      "question": "What are the GPON line rates?",
+      "rank": 2
+    },
+    {
+      "question": "What is dual-parenting resilience?",
+      "rank": 1
+    },
+    {
+      "question": "What is the maximum split ratio supported by GPON?",
+      "rank": 1
+    },
+    {
+      "question": "What types of protection switching configurations does GPON define?",
+      "rank": 2
+    },
+    {
+      "question": "What is the maximum logical reach of a GPON system?",
+      "rank": 1
+    },
+    {
+      "question": "What is the difference between an ONU and an ONT?",
+      "rank": 10
+    },
+    {
+      "question": "How is security handled in GPON?",
+      "rank": 8
+    },
+    {
+      "question": "What is the maximum differential fibre distance in GPON?",
+      "rank": 2
+    },
+    {
+      "question": "What maximum mean signal transfer delay must a GPON system meet?",
+      "rank": 2
+    },
+    {
+      "question": "How does the GPON network clock reach the ONT?",
+      "rank": 1
+    },
+    {
+      "question": "What is the line rate of XGS-PON?",
+      "rank": 5
+    },
+    {
+      "question": "Which wavelength sets does XGS-PON use?",
+      "rank": 1
+    },
+    {
+      "question": "Can XGS-PON share the same fibre as GPON?",
+      "rank": 1
+    },
+    {
+      "question": "What power-saving modes does XGS-PON support?",
+      "rank": 1
+    },
+    {
+      "question": "What is the minimum split ratio required for XGS-PON?",
+      "rank": 3
+    },
+    {
+      "question": "What maximum differential fibre distance does XGS-PON support?",
+      "rank": 3
+    },
+    {
+      "question": "Does XGS-PON support Ethernet jumbo frames?",
+      "rank": 1
+    },
+    {
+      "question": "What optical path loss classes are defined for XGS-PON?",
+      "rank": 3
+    },
+    {
+      "question": "What FEC code does XGS-PON use?",
+      "rank": null
+    }
+  ]
+}

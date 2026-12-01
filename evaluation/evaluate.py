@@ -8,6 +8,10 @@ from backend.app.retrieval.search import search_chunks
 KS = (3, 5, 10)
 
 
+def short_name(document: str) -> str:
+    return "XGS" if "G.9807.1" in document else "GPON"
+
+
 def is_relevant(chunk: dict, question: dict) -> bool:
     return (
         question["expected_source"].lower() in chunk["document"].lower()
@@ -15,7 +19,7 @@ def is_relevant(chunk: dict, question: dict) -> bool:
     )
 
 
-def evaluate(path: str = "evaluation/questions.json", label: str = "baseline") -> None:
+def evaluate(path: str = "evaluation/questions.json", label: str = "baseline", mode: str = "vector") -> None:
     all_questions = json.loads(Path(path).read_text(encoding="utf-8"))
     questions = [q for q in all_questions if q.get("expected_source")]
     skipped = len(all_questions) - len(questions)
@@ -28,8 +32,9 @@ def evaluate(path: str = "evaluation/questions.json", label: str = "baseline") -
     reciprocal_ranks = []
     details = []
 
+    print(f"Mode: {mode}\n")
     for q in questions:
-        results = search_chunks(q["question"], top_k=max(KS))
+        results = search_chunks(q["question"], top_k=max(KS), mode=mode)
         rank = next((i for i, c in enumerate(results, start=1) if is_relevant(c, q)), None)
 
         for k in KS:
@@ -38,6 +43,11 @@ def evaluate(path: str = "evaluation/questions.json", label: str = "baseline") -
         reciprocal_ranks.append(1 / rank if rank else 0.0)
         details.append({"question": q["question"], "rank": rank})
         print(f"rank {rank if rank else '-':>2}  {q['question']}")
+
+        if rank is None or rank > 3:  # show what was retrieved for the weak questions
+            got = ", ".join(f"{short_name(c['document'])} p{c['page']}" for c in results[:5])
+            print(f"         expected: {short_name(q['expected_source'])} p{q['expected_pages']}")
+            print(f"         top 5:    {got}")
 
     n = len(questions)
     summary = {f"recall@{k}": round(recall_hits[k] / n, 3) for k in KS}
@@ -52,7 +62,13 @@ def evaluate(path: str = "evaluation/questions.json", label: str = "baseline") -
     out_file = out_dir / f"{label}.json"
     out_file.write_text(
         json.dumps(
-            {"label": label, "date": datetime.now().isoformat(timespec="seconds"), "summary": summary, "details": details},
+            {
+                "label": label,
+                "mode": mode,
+                "date": datetime.now().isoformat(timespec="seconds"),
+                "summary": summary,
+                "details": details,
+            },
             indent=2,
         ),
         encoding="utf-8",
@@ -61,4 +77,6 @@ def evaluate(path: str = "evaluation/questions.json", label: str = "baseline") -
 
 
 if __name__ == "__main__":
-    evaluate(label=sys.argv[1] if len(sys.argv) > 1 else "baseline")
+    label = sys.argv[1] if len(sys.argv) > 1 else "baseline"
+    mode = sys.argv[2] if len(sys.argv) > 2 else "vector"
+    evaluate(label=label, mode=mode)

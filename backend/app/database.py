@@ -50,12 +50,20 @@ class DocumentChunk(Base):
 
 
 def init_db() -> None:
-    """Enable pgvector and create the tables if they don't exist."""
+    """Enable pgvector, create the tables, and add the full-text search column and index."""
     with engine.begin() as conn:
         conn.execute(text("CREATE EXTENSION IF NOT EXISTS vector"))
         Base.metadata.create_all(conn)
+        # Full-text search column, maintained automatically by PostgreSQL (hybrid search)
+        conn.execute(text(
+            "ALTER TABLE document_chunks ADD COLUMN IF NOT EXISTS tsv tsvector "
+            "GENERATED ALWAYS AS (to_tsvector('english', content)) STORED"
+        ))
+        conn.execute(text(
+            "CREATE INDEX IF NOT EXISTS idx_document_chunks_tsv ON document_chunks USING GIN (tsv)"
+        ))
 
 
 if __name__ == "__main__":
     init_db()
-    print("Database ready: tables 'documents' and 'document_chunks' exist.")
+    print("Database ready: tables 'documents' and 'document_chunks' exist (with full-text index).")

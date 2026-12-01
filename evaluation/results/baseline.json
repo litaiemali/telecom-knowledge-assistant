@@ -1,6 +1,7 @@
 {
   "label": "baseline",
-  "date": "2026-12-01T10:17:30",
+  "mode": "vector",
+  "date": "2026-12-01T10:23:04",
   "summary": {
     "recall@3": 0.75,
     "recall@5": 0.8,
