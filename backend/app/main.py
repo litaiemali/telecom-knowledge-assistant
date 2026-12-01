@@ -9,10 +9,10 @@ from backend.app.database import init_db
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     init_db()
-    # Load the embedding model at startup so the first question isn't slow.
-    from backend.app.retrieval.embeddings import generate_embedding
+    # Load the embedding model and the reranker at startup so the first question isn't slow.
+    from backend.app.retrieval.search import search_chunks
 
-    generate_embedding("warm-up")
+    search_chunks("warm-up", top_k=1)
     yield
 
 

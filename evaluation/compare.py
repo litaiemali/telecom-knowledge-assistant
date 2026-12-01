@@ -39,6 +39,7 @@ def run(config: dict, questions: list[dict]) -> dict:
 
 def main(path: str = "evaluation/questions.json") -> None:
     questions = [q for q in json.loads(Path(path).read_text(encoding="utf-8")) if q.get("expected_source")]
+        search_chunks("warm-up", top_k=1, mode="rerank")  # load models before timing
     rows = []
     print(f"{'configuration':<24} {'R@3':>6} {'R@5':>6} {'R@10':>6} {'MRR':>6} {'s/query':>8}")
     for config in CONFIGS:

@@ -114,7 +114,7 @@ def search_chunks(
     mode: str | None = None,
     keyword_weight: float = 1.0,
     rank_norm: int = 0,
-    pool: int = 20,
+    pool: int = 30,
 ) -> list[dict]:
     """
     mode:
