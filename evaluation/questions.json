@@ -1,0 +1,25 @@
+[
+  {"question": "What is the role of an OLT?", "expected_source": "telecom_manual", "expected_pages": [8], "anchors": ["common (root) endpoint"]},
+  {"question": "What are the GPON line rates?", "expected_source": "telecom_manual", "expected_pages": [3, 13], "anchors": ["1.2 gbit/s"]},
+  {"question": "What is dual-parenting resilience?", "expected_source": "telecom_manual", "expected_pages": [36, 37], "anchors": ["dual-parenting"]},
+  {"question": "What is the maximum split ratio supported by GPON?", "expected_source": "telecom_manual", "expected_pages": [13], "anchors": ["1:64"]},
+  {"question": "What types of protection switching configurations does GPON define?", "expected_source": "telecom_manual", "expected_pages": [15, 16], "anchors": ["type b"]},
+  {"question": "What is the maximum logical reach of a GPON system?", "expected_source": "telecom_manual", "expected_pages": [13], "anchors": ["60 km"]},
+  {"question": "What is the difference between an ONU and an ONT?", "expected_source": "telecom_manual", "expected_pages": [8, 9], "anchors": ["special case of an onu", "generic term denoting a device"]},
+  {"question": "How is security handled in GPON?", "expected_source": "telecom_manual", "expected_pages": [17], "anchors": ["security mechanism"]},
+  {"question": "What is the maximum differential fibre distance in GPON?", "expected_source": "telecom_manual", "expected_pages": [8, 13], "anchors": ["differential fibre distance"]},
+  {"question": "What maximum mean signal transfer delay must a GPON system meet?", "expected_source": "telecom_manual", "expected_pages": [13], "anchors": ["1.5 ms"]},
+  {"question": "How does the GPON network clock reach the ONT?", "expected_source": "telecom_manual", "expected_pages": [25, 26], "anchors": ["network clock"]},
+
+  {"question": "What is the line rate of XGS-PON?", "expected_source": "G.9807.1", "expected_pages": [3, 17, 51], "anchors": ["10 gbit/s"]},
+  {"question": "Which wavelength sets does XGS-PON use?", "expected_source": "G.9807.1", "expected_pages": [39, 51], "anchors": ["wavelength set"]},
+  {"question": "Can XGS-PON share the same fibre as GPON?", "expected_source": "G.9807.1", "expected_pages": [9, 41, 42], "anchors": ["coexist", "co-exist"]},
+  {"question": "What power-saving modes does XGS-PON support?", "expected_source": "G.9807.1", "expected_pages": [31, 33, 53, 230], "anchors": ["sleep"]},
+  {"question": "What is the minimum split ratio required for XGS-PON?", "expected_source": "G.9807.1", "expected_pages": [51], "anchors": ["split"]},
+  {"question": "What maximum differential fibre distance does XGS-PON support?", "expected_source": "G.9807.1", "expected_pages": [52, 82], "anchors": ["differential"]},
+  {"question": "Does XGS-PON support Ethernet jumbo frames?", "expected_source": "G.9807.1", "expected_pages": [31, 33, 49], "anchors": ["jumbo"]},
+  {"question": "What optical path loss classes are defined for XGS-PON?", "expected_source": "G.9807.1", "expected_pages": [51, 82], "anchors": ["e2 (35 db)", "e2 class"]},
+  {"question": "What FEC code does XGS-PON use?", "expected_source": "G.9807.1", "expected_pages": [160, 162], "anchors": ["rs(248"]},
+
+  {"question": "What is the maximum speed of 5G NR?", "expected_source": null, "expected_pages": []}
+]
