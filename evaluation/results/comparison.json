@@ -1,0 +1,89 @@
+{
+  "date": "2026-12-01T10:37:37",
+  "rows": [
+    {
+      "config": {
+        "name": "vector only",
+        "mode": "vector"
+      },
+      "summary": {
+        "recall@3": 0.75,
+        "recall@5": 0.8,
+        "recall@10": 0.95,
+        "mrr": 0.64,
+        "sec_per_query": 0.74
+      }
+    },
+    {
+      "config": {
+        "name": "hybrid w=1.0",
+        "mode": "hybrid",
+        "keyword_weight": 1.0,
+        "rank_norm": 0
+      },
+      "summary": {
+        "recall@3": 0.75,
+        "recall@5": 0.8,
+        "recall@10": 0.9,
+        "mrr": 0.571,
+        "sec_per_query": 0.07
+      }
+    },
+    {
+      "config": {
+        "name": "rerank pool=20",
+        "mode": "rerank",
+        "pool": 20
+      },
+      "summary": {
+        "recall@3": 0.9,
+        "recall@5": 0.9,
+        "recall@10": 1.0,
+        "mrr": 0.754,
+        "sec_per_query": 2.68
+      }
+    },
+    {
+      "config": {
+        "name": "rerank pool=30",
+        "mode": "rerank",
+        "pool": 30
+      },
+      "summary": {
+        "recall@3": 0.9,
+        "recall@5": 0.9,
+        "recall@10": 1.0,
+        "mrr": 0.754,
+        "sec_per_query": 1.17
+      }
+    },
+    {
+      "config": {
+        "name": "hybrid+rerank pool=20",
+        "mode": "hybrid_rerank",
+        "pool": 20
+      },
+      "summary": {
+        "recall@3": 0.9,
+        "recall@5": 0.9,
+        "recall@10": 0.95,
+        "mrr": 0.774,
+        "sec_per_query": 0.87
+      }
+    },
+    {
+      "config": {
+        "name": "hybrid+rerank pool=30",
+        "mode": "hybrid_rerank",
+        "pool": 30
+      },
+      "summary": {
+        "recall@3": 0.9,
+        "recall@5": 0.9,
+        "recall@10": 1.0,
+        "mrr": 0.755,
+        "sec_per_query": 1.22
+      }
+    }
+  ]
+}
