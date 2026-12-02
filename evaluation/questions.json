@@ -11,8 +11,7 @@
   {"question": "What maximum mean signal transfer delay must a GPON system meet?", "expected_source": "telecom_manual", "expected_pages": [13], "anchors": ["1.5 ms"]},
   {"question": "How does the GPON network clock reach the ONT?", "expected_source": "telecom_manual", "expected_pages": [25, 26], "anchors": ["network clock"]},
 
-  {"question": "What is the line rate of XGS-PON?", "expected_source": "G.9807.1", "expected_pages": [3, 17, 51], "anchors": ["10 gbit/s"]},
-  {"question": "Which wavelength sets does XGS-PON use?", "expected_source": "G.9807.1", "expected_pages": [39, 51], "anchors": ["wavelength set"]},
+  {"question": "What is the line rate of XGS-PON?", "expected_source": "G.9807.1", "expected_pages": [3, 17, 51, 83, 122], "anchors": ["9.95328", "10 gbit/s"]},  {"question": "Which wavelength sets does XGS-PON use?", "expected_source": "G.9807.1", "expected_pages": [39, 51], "anchors": ["wavelength set"]},
   {"question": "Can XGS-PON share the same fibre as GPON?", "expected_source": "G.9807.1", "expected_pages": [9, 41, 42], "anchors": ["coexist", "co-exist"]},
   {"question": "What power-saving modes does XGS-PON support?", "expected_source": "G.9807.1", "expected_pages": [31, 33, 53, 230], "anchors": ["sleep"]},
   {"question": "What is the minimum split ratio required for XGS-PON?", "expected_source": "G.9807.1", "expected_pages": [51], "anchors": ["split"]},

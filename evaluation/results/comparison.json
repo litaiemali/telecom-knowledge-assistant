@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-01T10:37:37",
+  "date": "2026-12-02T11:25:24",
   "rows": [
     {
       "config": {
@@ -11,7 +11,7 @@
         "recall@5": 0.8,
         "recall@10": 0.95,
         "mrr": 0.64,
-        "sec_per_query": 0.74
+        "sec_per_query": 0.07
       }
     },
     {
@@ -26,7 +26,7 @@
         "recall@5": 0.8,
         "recall@10": 0.9,
         "mrr": 0.571,
-        "sec_per_query": 0.07
+        "sec_per_query": 0.08
       }
     },
     {
@@ -40,7 +40,7 @@
         "recall@5": 0.9,
         "recall@10": 1.0,
         "mrr": 0.754,
-        "sec_per_query": 2.68
+        "sec_per_query": 1.93
       }
     },
     {
@@ -54,7 +54,7 @@
         "recall@5": 0.9,
         "recall@10": 1.0,
         "mrr": 0.754,
-        "sec_per_query": 1.17
+        "sec_per_query": 2.5
       }
     },
     {
@@ -68,7 +68,7 @@
         "recall@5": 0.9,
         "recall@10": 0.95,
         "mrr": 0.774,
-        "sec_per_query": 0.87
+        "sec_per_query": 1.69
       }
     },
     {
@@ -82,7 +82,7 @@
         "recall@5": 0.9,
         "recall@10": 1.0,
         "mrr": 0.755,
-        "sec_per_query": 1.22
+        "sec_per_query": 1.85
       }
     }
   ]

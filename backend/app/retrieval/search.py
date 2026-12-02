@@ -10,6 +10,13 @@ RRF_K = 60        # standard Reciprocal Rank Fusion constant
 CANDIDATES = 30   # how many candidates each method contributes before fusion
 DEFAULT_MODE = os.getenv("SEARCH_MODE", "vector")  # vector | hybrid | rerank | hybrid_rerank
 RERANK_MODEL = os.getenv("RERANK_MODEL", "cross-encoder/ms-marco-MiniLM-L-6-v2")
+PER_DOC_MIN = int(os.getenv("PER_DOC_MIN", "2"))   # slots guaranteed per document in comparisons
+
+# Words that signal a comparison between technologies (and so, usually, between documents).
+COMPARISON_PATTERN = re.compile(
+    r"\b(difference|differences|differ|differs|compare|compared|comparison|versus|vs|contrast)\b",
+    re.IGNORECASE,
+)
 
 _reranker = None
 
@@ -37,7 +44,7 @@ def _item(chunk_id, title, page, chunk_index, content, score):
     }
 
 
-def vector_search(query_vector: list[float], limit: int) -> list[dict]:
+def vector_search(query_vector: list[float], limit: int, document_id: int | None = None) -> list[dict]:
     distance = DocumentChunk.embedding.cosine_distance(query_vector)
     stmt = (
         select(DocumentChunk, Document.title, distance.label("distance"))
@@ -45,12 +52,23 @@ def vector_search(query_vector: list[float], limit: int) -> list[dict]:
         .order_by(distance)
         .limit(limit)
     )
+    if document_id is not None:
+        stmt = stmt.where(DocumentChunk.document_id == document_id)
     with SessionLocal() as session:
         rows = session.execute(stmt).all()
     return [
         _item(c.id, title, c.page_number, c.chunk_index, c.content, round(1 - dist, 3))
         for c, title, dist in rows
     ]
+
+
+def document_ids() -> list[int]:
+    with SessionLocal() as session:
+        return list(session.execute(select(Document.id).order_by(Document.id)).scalars())
+
+
+def is_comparison(question: str) -> bool:
+    return bool(COMPARISON_PATTERN.search(question))
 
 
 def build_tsquery(question: str) -> str:
@@ -108,6 +126,38 @@ def rerank(question: str, candidates: list[dict], top_k: int) -> list[dict]:
     return [{**item, "rerank_score": round(float(score), 3)} for item, score in ranked[:top_k]]
 
 
+def diverse_rerank(question: str, query_vector: list[float], top_k: int, pool: int) -> list[dict]:
+    """
+    For comparison questions: take candidates from EACH document, rerank them together,
+    and guarantee every document at least PER_DOC_MIN of the final slots.
+    """
+    ids = document_ids()
+    per_doc = max(10, pool // max(len(ids), 1))
+    candidates: list[dict] = []
+    for doc_id in ids:
+        candidates.extend(vector_search(query_vector, per_doc, doc_id))
+
+    ranked = rerank(question, candidates, len(candidates))
+
+    by_document: dict[str, list[dict]] = {}
+    for item in ranked:
+        by_document.setdefault(item["document"], []).append(item)
+
+    chosen: list[dict] = []
+    for items in by_document.values():
+        chosen.extend(items[:PER_DOC_MIN])
+    chosen_ids = {c["chunk_id"] for c in chosen}
+    for item in ranked:  # fill the remaining slots with the best of the rest
+        if len(chosen) >= top_k:
+            break
+        if item["chunk_id"] not in chosen_ids:
+            chosen.append(item)
+            chosen_ids.add(item["chunk_id"])
+
+    chosen.sort(key=lambda x: x["rerank_score"], reverse=True)
+    return chosen[:max(top_k, PER_DOC_MIN * len(by_document))]
+
+
 def search_chunks(
     question: str,
     top_k: int = 5,
@@ -121,6 +171,7 @@ def search_chunks(
       'vector'        semantic search only
       'hybrid'        semantic + keyword, fused with weighted RRF
       'rerank'        semantic top `pool`, then cross-encoder reranking
+                      (comparison questions: candidates from each document)
       'hybrid_rerank' hybrid top `pool`, then cross-encoder reranking
     """
     mode = mode or DEFAULT_MODE
@@ -131,6 +182,8 @@ def search_chunks(
         return vector_hits[:top_k]
 
     if mode == "rerank":
+        if is_comparison(question) and len(document_ids()) > 1:
+            return diverse_rerank(question, query_vector, top_k, pool)
         return rerank(question, vector_hits[:pool], top_k)
 
     keyword_hits = keyword_search(question, CANDIDATES, rank_norm)

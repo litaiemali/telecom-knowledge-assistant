@@ -75,7 +75,9 @@ def answer_question(question: str, top_k: int = TOP_K) -> dict:
     """Retrieve chunks, ask the LLM, and attach sources from real metadata."""
     chunks = search_chunks(question, top_k=top_k)
 
-        if not chunks or max(c["score"] for c in chunks) < MIN_SCORE:
+    # Every result carries its cosine similarity, whatever the search mode:
+    # refuse when even the best semantic match is weak.
+    if not chunks or max(c["score"] for c in chunks) < MIN_SCORE:
         return {"answer": NOT_FOUND, "sources": [], "retrieved": chunks}
 
     user_prompt = f"Context:\n\n{build_context(chunks)}\n\nQuestion: {question}"

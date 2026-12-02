@@ -189,11 +189,15 @@ Fill in this table after testing the application.
 
 ## Evaluation results
 
-Coming soon.
+| Retrieval strategy | Recall@3 | Recall@5 | Recall@10 | MRR |
+|---|---|---|---|---|
+| Vector search only (baseline) | 0.75 | 0.80 | 0.95 | 0.640 |
+| Hybrid: vector + PostgreSQL full-text (RRF) | 0.75 | 0.80 | 0.90 | 0.571 |
+| **Vector + cross-encoder reranking (pool 30)** | **0.90** | **0.90** | **1.00** | **0.754** |
 
-| Metric | Value |
-|---|---|
-|  |  |
+Evaluated on 20 manually labelled questions over 2 ITU-T standards. Plain full-text ranking
+added noise because one document has about 7x more chunks than the other; reranking the
+top 30 candidates with a cross-encoder gave the largest gain.
 
 ## Limitations
 
