@@ -25,7 +25,8 @@ Rules:
 2. If the context does not contain the answer, reply exactly: "{NOT_FOUND}"
 3. Every sentence that states a technical fact must end with a citation such as [1] or [2][3]. If you cannot cite it, do not write it.
 4. Distinguish facts stated in the context from explanations or assumptions, and label assumptions clearly.
-5. When comparing two technologies, describe a side only if the passages describe it. If the passages do not cover one side, say that it was not found in the retrieved passages. Never claim that something is absent from the documents themselves, because you only see a few passages.6. If passages contradict each other, explain the contradiction.
+5. When comparing two technologies, describe a side only if the passages describe it. If the passages do not cover one side, say that it was not found in the retrieved passages. Never claim that something is absent from the documents themselves, because you only see a few passages.
+6. If passages contradict each other, explain the contradiction.
 7. Never cite a number that was not provided. Never invent a page number or source.
 8. Be concise and precise."""
 
